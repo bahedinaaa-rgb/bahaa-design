@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: "Tajawal", "Plus Jakarta Sans", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-background: #030014;
+  --color-foreground: #f8fafc;
+  --color-card: rgba(255, 255, 255, 0.03);
+  --color-card-border: rgba(255, 255, 255, 0.08);
+
+  --color-neon-blue: #00f0ff;
+  --color-neon-purple: #b026ff;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans overflow-x-hidden;
+  }
+  ::selection {
+    @apply bg-neon-purple/30 text-white;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-neon-blue to-neon-purple;
+  }
+  .bg-gradient-neon {
+    @apply bg-gradient-to-r from-neon-blue to-neon-purple;
+  }
+  .hover-glow:hover {
+    box-shadow: 0 0 25px -5px rgba(176, 38, 255, 0.4), 0 0 15px -5px rgba(0, 240, 255, 0.3);
+  }
+}
